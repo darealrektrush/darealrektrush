@@ -2,11 +2,25 @@
 
 <div align="center">
 
+## Building Businesses. Engineering Systems. Exploring What's Next.
+
 ### Co-Founder of CrabStar · Technical Lead · Systems Builder
 
-**Full-Stack Engineering · Systems Architecture · Solana / DeFi · AI Agents**
+**Entrepreneur · Founding Developer · Full-Stack Engineering · Systems Architecture · Solana / DeFi · AI Agents · Open Source**
 
-I'm Thomas Phillips, a carpenter from British Columbia and the founding developer of Oracle and Project Q. I build systems on Solana that connect identity, participation and rewards.
+I'm Thomas Phillips, a Canadian entrepreneur, founding developer, open-source contributor, and business owner based in British Columbia.
+
+My background spans construction, commercial fishing, business ownership, project management, and formal trades education at the British Columbia Institute of Technology (BCIT), alongside self-directed studies in software engineering, artificial intelligence, blockchain technology, and decentralized finance.
+
+I'm the Co-Founder and Technical Lead of CrabStar, the Founding Developer of Oracle, Project Q and SHADOW, and the Co-Founding Developer of CrabStar Universe. SHADOW and Universe are collaboratively developed alongside my co-founder, Andrew. My work focuses on intelligent systems, AI agent infrastructure, blockchain analytics, economic engines, digital identity, distributed systems, and full-stack application development.
+
+I'm also the founder of Legacy & Grain Custom Carpentry + Contracting, where I'm integrating custom software, intelligent automation, and digital business infrastructure with traditional craftsmanship and construction operations.
+
+As an open-source developer, I'm the creator and maintainer of Delivery Audit, a publicly distributed Python package for webhook reconciliation. I actively contribute to the wider developer ecosystem while advancing my engineering capabilities across backend architecture, Python, TypeScript, Rust, Solana, and smart contract development.
+
+My path into technology hasn't been conventional. It's been shaped by practical experience, entrepreneurship, curiosity, continuous education, and a determination to solve increasingly complex problems.
+
+Whether I'm building businesses, software, intelligent systems, or working with my hands, my philosophy remains the same: **strong foundations, purposeful innovation, and lasting value.**
 
 **Try the [event reconciliation lab](examples/event-reconciliation/README.md).** What happens when a confirmation arrives before the request, or the same event arrives twice? Run the Python example offline and see how the result holds up across 120 delivery orders.
 
