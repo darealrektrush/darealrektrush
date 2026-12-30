@@ -4,6 +4,8 @@
 
 [Try a webhook failure locally](https://github.com/darealrektrush/delivery-audit#try-a-delivery-failure) · [See how Oracle works](https://github.com/darealrektrush/oracle-product-case-study) · [Read my Solana Kit bug report](https://github.com/anza-xyz/kit/issues/2260)
 
+![Commercial fishing deck off the BC coast](assets/fishing-deck.jpg)
+
 I came into software through carpentry, contracting, and commercial fishing. I still think like a tradesman when I’m building software. I want to know how the pieces fit, what happens when one fails, and how I’m going to fix it when somebody’s relying on it.
 
 Most of my work now is on Solana. I’m building systems for community identity, campaigns, and on-chain research, and I maintain an open-source Python tool for tracking down webhook delivery problems.
