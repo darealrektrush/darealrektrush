@@ -2,7 +2,7 @@
 
 **Thomas Phillips · Developer from British Columbia · Co-founder and technical lead at CrabStar**
 
-[Try a webhook failure locally](https://github.com/darealrektrush/delivery-audit#try-a-delivery-failure) · [See how Oracle works](https://github.com/darealrektrush/oracle-product-case-study) · [Read my Solana Kit bug report](https://github.com/anza-xyz/kit/issues/2267)
+[Try a webhook failure locally](https://github.com/darealrektrush/delivery-audit#try-a-delivery-failure) · [See how Oracle works](https://github.com/darealrektrush/oracle-product-case-study) · [Read my Solana Kit bug report](https://github.com/anza-xyz/kit/issues/2260)
 
 I came into software through carpentry, contracting, and commercial fishing. I still think like a tradesman when I’m building software. I want to know how the pieces fit, what happens when one fails, and how I’m going to fix it when somebody’s relying on it.
 
@@ -61,7 +61,9 @@ I wrote up the first event scenario in [When a confirmation arrives first](notes
 
 ## Upstream and the tools I work with
 
-- [Solana Kit #2267](https://github.com/anza-xyz/kit/issues/2267) — I used a mock RPC to show how different submission and confirmation failures can look the same to an app. Other developers reproduced it and added a case where the client gets a 503 after the RPC accepts the transaction.
+- [Solana Kit #2260](https://github.com/anza-xyz/kit/issues/2260) — I reported a mismatch between Solana transaction metadata and Kit’s TypeScript types. I prepared a candidate fix and tests for missing, null and empty token balances.
+- [Solana Kit #2267](https://github.com/anza-xyz/kit/issues/2267#issuecomment-8206856792) — I asked whether Kit could surface the original transaction signature after an ambiguous RPC error so an app can check before asking the wallet to sign again.
+- [Solana Kit #2274](https://github.com/anza-xyz/kit/pull/2274#issuecomment-7834100603) — I reproduced a case where an older RPC endpoint could trip up the README example. [Sam reproduced it and updated the example](https://github.com/anza-xyz/kit/pull/2274#issuecomment-7844633390) before the PR merged.
 - [trio-websocket #207](https://github.com/python-trio/trio-websocket/pull/207) — I submitted a patch to make an exception-context test deterministic.
 - [sqlite-utils #967](https://github.com/simonw/sqlite-utils/pull/967) and [Datasette #3134](https://github.com/simonw/datasette/pull/3134) — I submitted documentation changes for building the CLI with bundled plugins and writing an indexed point-intersection query in SpatiaLite.
 
