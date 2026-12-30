@@ -2,7 +2,11 @@
 
 **Thomas Phillips · Developer from British Columbia · Co-founder and technical lead at CrabStar**
 
-[Try a webhook failure locally](https://github.com/darealrektrush/delivery-audit#try-a-delivery-failure) · [See how Oracle works](https://github.com/darealrektrush/oracle-product-case-study) · [Read my Solana Kit bug report](https://github.com/anza-xyz/kit/issues/2260)
+[Try a webhook failure locally](https://github.com/darealrektrush/delivery-audit#try-a-delivery-failure)
+
+[See how Oracle works](https://github.com/darealrektrush/oracle-product-case-study)
+
+[Read my Solana Kit bug report](https://github.com/anza-xyz/kit/issues/2260)
 
 ![Commercial fishing deck off the BC coast](assets/fishing-deck.jpg)
 
