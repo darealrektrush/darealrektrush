@@ -1,26 +1,43 @@
 # RektRush
 
-I’m Thomas Phillips, a developer and journeyman carpenter from British Columbia. I co-founded CrabStar and lead its engineering on Solana. I like working on the parts that get messy in practice: who owns an account, what happens when an event arrives twice, and how you tell whether a transaction actually went through.
+**Thomas Phillips · Developer from British Columbia · Co-founder and technical lead at CrabStar**
 
 [Try a webhook failure locally](https://github.com/darealrektrush/delivery-audit#try-a-delivery-failure) · [See how Oracle works](https://github.com/darealrektrush/oracle-product-case-study) · [Read my Solana Kit bug report](https://github.com/anza-xyz/kit/issues/2267)
 
----
+I came into software through carpentry, contracting, and commercial fishing. I still think like a tradesman when I’m building software. I want to know how the pieces fit, what happens when one fails, and how I’m going to fix it when somebody’s relying on it.
 
-## What I’m building on Solana
+Most of my work now is on Solana. I’m building systems for community identity, campaigns, and on-chain research, and I maintain an open-source Python tool for tracking down webhook delivery problems.
 
-| Project | What it does |
-| --- | --- |
-| [Oracle](https://github.com/darealrektrush/oracle-product-case-study) | I founded and built Oracle. It runs CrabStar’s Telegram experience and backs it with services for persistent profiles, verified connections, participation, support, and AI-assisted intelligence. |
-| [Project Q](case-studies/project-q.md) | I created Q to own the campaign rules: eligibility, scoring, reward allocation, and settlement receipts. It uses identity and wallet facts from Oracle. |
-| [SHADOW](case-studies/shadow.md) | Drew and I build SHADOW together. It studies wallets, tokens, and trading behavior on Solana. The research tracks where the data came from, what’s missing, and what can be replayed offline. |
-| [CrabStar Universe](case-studies/universe.md) | Drew and I co-founded Universe. The Next.js and Expo clients are where Oracle profiles and Project Q campaign outcomes come together. |
+## What I’m building
 
-CrabStar is co-founded with [Andrew (Drew)](https://github.com/Andrew-07). The [engineering index](ENGINEERING.md) goes deeper into the architecture, what you can run, and what’s still in development.
+### Oracle · Identity, participation, and community operations
 
-### How the pieces fit
+I started Oracle after building different Telegram bots and seeing how quickly the work got scattered. A member could have a profile in one place, activity somewhere else, and a support issue that needed someone to piece it all together. I founded and built Oracle to bring that work into one system.
+
+Telegram is where members use it. Behind that are services for profiles and verified account connections, reputation and participation, AI-assisted answers, analytics, and support. A problem I’ve spent a lot of time on is letting someone link a verified account and keep their history without letting two people claim the same identity. [Oracle case study](https://github.com/darealrektrush/oracle-product-case-study)
+
+### Project Q · Campaigns and economics
+
+I created Project Q to handle the economic side of participation. Q defines who qualifies, scores accepted activity, calculates allocations, and tracks rewards through settlement. It can use identity and wallet facts verified by Oracle while keeping the campaign rules and reward decisions in Q.
+
+If a reward has been allocated but there’s no confirmed settlement receipt, I want the system to show exactly that. It matters when a payout is interrupted, when evidence arrives late, and when an operator has to pick up where a prior run stopped. [Project Q case study](case-studies/project-q.md)
+
+### SHADOW · Solana research and trading intelligence
+
+I founded SHADOW, and Drew and I build it together. The work spans wallet and token analysis, transaction accounting, trader behavior, and offline evaluation of strategies. I want to be able to trace a result back to the transactions behind it and rerun the analysis when the evidence changes.
+
+A wallet can look profitable on paper while the trades would have been impossible to copy at the same price or size. Liquidity, timing, fees, and missing records all change the answer. Those are the kinds of questions the research is built around. [SHADOW case study](case-studies/shadow.md)
+
+### CrabStar Universe · Web and mobile
+
+Drew and I co-founded Universe to give members one place to use Oracle profiles and Project Q campaigns across web and mobile. I work with Next.js and Expo on the client side. The harder part is making both clients agree about what’s verified, what’s pending, and where a member can pick up again. [Universe case study](case-studies/universe.md)
+
+[Andrew (Drew)](https://github.com/Andrew-07) and I co-founded [CrabStar](https://github.com/CrabStar-Ecosystem). The wider ecosystem also includes Bagwork and [FAWKQ](https://fawkq.com/), where we’ve explored how community contributions can connect to rewards and our longer-term goal of supporting ocean conservation.
+
+## How the systems fit
 
 ```mermaid
-flowchart LR
+flowchart TD
     T["Telegram"] --> O["Oracle"]
     U["Universe (web and mobile)"] --> O
     U --> Q["Project Q"]
@@ -28,18 +45,26 @@ flowchart LR
     Q -->|"Accepted campaign progression"| O
 ```
 
-This is the service design. The case studies cover what’s built and which integration paths are still in development.
+The diagram shows which services own which decisions. The case studies and [engineering index](ENGINEERING.md) give the implementation and verification status for each part.
 
-One rule I care about in Project Q: **allocating a reward and confirming it on-chain are separate states.** A retry should be able to pick up where it left off. The receipt needs to show whether the reward is still pending or whether there’s a confirmed transaction.
+## Code you can run
 
-## Open source and runnable work
+| Try it | What you’ll see |
+| --- | --- |
+| [Delivery Audit](https://github.com/darealrektrush/delivery-audit#try-a-delivery-failure) | Compare a sender’s webhook records with receiver logs. The offline demo shows missing deliveries, unexpected deliveries, and conflicting payloads. |
+| [Event reconciliation lab](examples/event-reconciliation/README.md) | A confirmation can arrive first or an event can arrive twice. Run the same five synthetic inputs in all 120 delivery orders. |
+| [Identity reconciliation lab](examples/identity-reconciliation/README.md) | Follow an account claim from pending to verified, check that existing XP survives, and see how the code handles conflicting ownership. |
 
-- [Delivery Audit](https://github.com/darealrektrush/delivery-audit) compares webhook delivery records with receiver logs. I built it to see which deliveries arrived, which went missing, and which retries were duplicates.
-- [Event reconciliation lab](examples/event-reconciliation/README.md) shows what happens when a confirmation arrives first. The same five events produce the same result in all 120 delivery orders.
-- [Identity reconciliation lab](examples/identity-reconciliation/README.md) shows how a member keeps their XP when they link a verified account and what happens when two people claim the same account.
-
-I also write upstream bug reports and submit patches. In [Solana Kit #2267](https://github.com/anza-xyz/kit/issues/2267), I used a mock RPC to reproduce two failures that look the same to the wallet app. Other developers reproduced it and added a case where the RPC can accept the transaction even though the client gets a 503. In [trio-websocket #207](https://github.com/python-trio/trio-websocket/pull/207), I submitted a patch to make an exception-context test deterministic.
+I wrote up the first event scenario in [When a confirmation arrives first](notes/when-a-confirmation-arrives-first.md). The examples run locally with Python and synthetic data.
 
 [![Portfolio checks](https://github.com/darealrektrush/darealrektrush/actions/workflows/portfolio-checks.yml/badge.svg)](https://github.com/darealrektrush/darealrektrush/actions/workflows/portfolio-checks.yml)
 
-If you’ve dealt with webhook retries or ambiguous Solana transaction status, I’d like to compare notes. I’m [@daRektRush on X](https://x.com/daRektRush).
+## Upstream and the tools I work with
+
+- [Solana Kit #2267](https://github.com/anza-xyz/kit/issues/2267) — I used a mock RPC to show how different submission and confirmation failures can look the same to an app. Other developers reproduced it and added a case where the client gets a 503 after the RPC accepts the transaction.
+- [trio-websocket #207](https://github.com/python-trio/trio-websocket/pull/207) — I submitted a patch to make an exception-context test deterministic.
+- [sqlite-utils #967](https://github.com/simonw/sqlite-utils/pull/967) and [Datasette #3134](https://github.com/simonw/datasette/pull/3134) — I submitted documentation changes for building the CLI with bundled plugins and writing an indexed point-intersection query in SpatiaLite.
+
+Most days I’m in **Python or TypeScript**, working with FastAPI, Node, PostgreSQL, and Supabase. On the app side I use Next.js, React Native, and Expo. On Solana I spend time with RPC behavior, wallet connections, token data, and figuring out what the chain actually confirms. I also run [Legacy & Grain](https://legacyandgrain.ca/) and build software around the workflows I run into in the contracting business.
+
+If you’re working through webhook retries, Solana confirmation, or a related problem, I’d like to compare notes. [@daRektRush on X](https://x.com/daRektRush)
