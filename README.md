@@ -1,6 +1,6 @@
 # RektRush
 
-I’m Thomas Phillips, a developer and Red Seal carpenter from British Columbia. I co-founded CrabStar and lead its engineering on Solana. I like working on the parts that get messy in practice: who owns an account, what happens when an event arrives twice, and how you tell whether a transaction actually went through.
+I’m Thomas Phillips, a developer and Journeymen carpenter from British Columbia. I co-founded CrabStar and lead its engineering on Solana. I like working on the parts that get messy in practice: who owns an account, what happens when an event arrives twice, and how you tell whether a transaction actually went through.
 
 [Try a webhook failure locally](https://github.com/darealrektrush/delivery-audit#try-a-delivery-failure) · [See how Oracle works](https://github.com/darealrektrush/oracle-product-case-study) · [Read my Solana Kit bug report](https://github.com/anza-xyz/kit/issues/2267)
 
